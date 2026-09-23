@@ -1,0 +1,30 @@
+spring:
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: carrier-route
+              uri: lb://CARRIER-SERVICE
+              predicates:
+                - Path=/carriers/**
+
+            - id: container-route
+              uri: lb://CONTAINER-SERVICE
+              predicates:
+                - Path=/containers/**
+
+            - id: yard-route
+              uri: lb://YARD-SERVICE
+              predicates:
+                - Path=/yards/**
+
+            - id: gate-route
+              uri: lb://GATE-SERVICE
+              predicates:
+                - Path=/gates/**
+
+            - id: auth-route
+              uri: lb://AUTH-SERVICE
+              predicates:
+                - Path=/auth/**
