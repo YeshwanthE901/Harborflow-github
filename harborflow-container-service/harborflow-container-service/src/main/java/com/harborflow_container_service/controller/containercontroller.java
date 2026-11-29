@@ -1,11 +1,23 @@
+
 package com.harborflow_container_service.controller;
+
+import java.util.List;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 
 import com.harborflow_container_service.entity.container;
 import com.harborflow_container_service.service.containerservice;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
+import jakarta.servlet.http.HttpServletRequest;
 
 @RestController
 @RequestMapping("/containers")
@@ -25,9 +37,13 @@ public class containercontroller {
     }
 
     @GetMapping
-    public ResponseEntity<List<container>> getAll() {
+    public ResponseEntity<List<container>> getAll(
+            HttpServletRequest request) {
 
-        return ResponseEntity.ok(service.getAll());
+        return ResponseEntity.ok()
+                .header("X-Served-By",
+                        String.valueOf(request.getLocalPort()))
+                .body(service.getAll());
     }
 
     @GetMapping("/{id}")

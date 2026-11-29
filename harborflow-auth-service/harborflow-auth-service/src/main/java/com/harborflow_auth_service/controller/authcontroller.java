@@ -1,3 +1,4 @@
+
 package com.harborflow_auth_service.controller;
 
 import org.springframework.http.ResponseEntity;
@@ -22,11 +23,13 @@ public class authcontroller {
         this.service = service;
     }
 
+    // Register a new user
     @PostMapping("/register")
     public ResponseEntity<user> register(@RequestBody user user) {
         return ResponseEntity.ok(service.register(user));
     }
 
+    // Login and generate JWT
     @PostMapping("/login")
     public ResponseEntity<loginresponse> login(
             @RequestBody loginrequest request) {
@@ -45,8 +48,27 @@ public class authcontroller {
         );
     }
 
+    // Test JWT authentication
     @GetMapping("/test")
     public ResponseEntity<String> test() {
-        return ResponseEntity.ok("JWT authentication successful");
+        return ResponseEntity.ok(
+                "JWT authentication successful"
+        );
+    }
+
+    // ADMIN-only endpoint
+    @GetMapping("/admin/test")
+    public ResponseEntity<String> adminTest() {
+        return ResponseEntity.ok(
+                "ADMIN access successful"
+        );
+    }
+
+    // USER and ADMIN endpoint
+    @GetMapping("/user/test")
+    public ResponseEntity<String> userTest() {
+        return ResponseEntity.ok(
+                "USER access successful"
+        );
     }
 }

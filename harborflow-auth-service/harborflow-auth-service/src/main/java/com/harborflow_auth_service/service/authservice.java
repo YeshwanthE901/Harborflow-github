@@ -1,11 +1,12 @@
 package com.harborflow_auth_service.service;
 
-import com.harborflow_auth_service.entity.user;
-import com.harborflow_auth_service.repository.userrepository;
+import java.util.Optional;
+
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.util.Optional;
+import com.harborflow_auth_service.entity.user;
+import com.harborflow_auth_service.repository.userrepository;
 
 @Service
 public class authservice {
@@ -47,6 +48,8 @@ public class authservice {
             return null;
         }
 
-        return jwtService.generateToken(username);
-    }
+return jwtService.generateToken(
+        existingUser.getUsername(),
+        existingUser.getRole()
+);    }
 }
